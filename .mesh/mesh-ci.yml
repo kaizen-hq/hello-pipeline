@@ -1,0 +1,30 @@
+pipeline:
+  name: hello-pipeline
+
+on:
+  push:
+    branches: [main]
+  manual: true
+
+runner:
+  labels: []
+  fallback: any
+
+jobs:
+  install:
+    mode: shell
+    commands:
+      - bun install
+
+  test:
+    mode: shell
+    commands:
+      - bun test
+    depends_on: [install]
+
+  build:
+    mode: shell
+    commands:
+      - mkdir -p dist
+      - bun build src/hello.ts --outfile dist/hello.js
+    depends_on: [test]
