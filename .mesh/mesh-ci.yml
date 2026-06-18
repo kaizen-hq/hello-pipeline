@@ -14,13 +14,18 @@ jobs:
   install:
     mode: shell
     commands:
-      - bun install
+      - bun install --frozen-lockfile
 
   test:
     mode: shell
     commands:
       - bun test
     depends_on: [install]
+
+  docker-test:
+    compose: docker-compose.test.yml
+    service: test-runner
+    depends_on: [test]
 
   build:
     mode: shell
