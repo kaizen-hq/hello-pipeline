@@ -23,7 +23,7 @@ jobs:
     depends_on: [install]
 
   docker-test:
-    compose: ../docker-compose.test.yml
+    compose: docker-compose.test.yml
     service: test-runner
     depends_on: [test]
 
